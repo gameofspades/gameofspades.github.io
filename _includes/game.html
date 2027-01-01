@@ -1,0 +1,59 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s-S" viewBox="0 0 32 32"><path d="M16 1.500C12 8.500 3 13 3 20a6.500 6.500 0 0 0 11 4.700C13.700 27.200 12.600 29 10.500 30.500h11c-2.100-1.500-3.200-3.300-3.500-5.800A6.500 6.500 0 0 0 29 20C29 13 20 8.500 16 1.500z"/></symbol><symbol id="s-H" viewBox="0 0 32 32"><path d="M16 29.500C10 23.500 2.500 18 2.500 10.800A7.200 7.200 0 0 1 16 7.300a7.200 7.200 0 0 1 13.500 3.500C29.500 18 22 23.500 16 29.500z"/></symbol><symbol id="s-C" viewBox="0 0 32 32"><path d="M16 2a6.700 6.700 0 0 0-5.400 10.700A6.700 6.700 0 1 0 14.400 23.400C14.100 26.700 12.800 29 10.500 30.500h11c-2.300-1.500-3.600-3.800-3.900-7.100a6.700 6.700 0 1 0 3.800-10.700A6.700 6.700 0 0 0 16 2z"/></symbol><symbol id="s-D" viewBox="0 0 32 32"><path d="M16 1.500C19 7 22.500 11.800 27 16c-4.500 4.200-8 9-11 14.500C13 25 9.500 20.200 5 16c4.500-4.200 8-9 11-14.500z"/></symbol></svg>
+<div class="sp{% if include.solo %} solo{% endif %}" id="spades" role="group" aria-label="Game of Spades">
+  <div class="sp-bar">
+    <div class="sp-score" aria-label="Score, first to 500 points">
+      <span class="team us"><span class="long">You &amp; Ray</span><span class="short">Us</span><strong id="spUs">0</strong><em id="spUsBags"></em></span>
+      <span class="team them"><em id="spThemBags"></em><strong id="spThem">0</strong><span class="long">Denise &amp; Marcus</span><span class="short">Them</span></span>
+    </div>
+    <div class="sp-tools">
+      <button type="button" id="spHint" class="" title="Hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2V16h5v-.1c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/></svg><span>Hint</span></button>
+      <button type="button" id="spLast" class="" title="Last book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.500 13 5l3 11-9 2.500zM13 5l5.500 1.500-2.500 9.500"/></svg><span>Last book</span></button>
+      <button type="button" id="spStatsBtn" class="" title="Stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span>Stats</span></button>
+      <button type="button" id="spOptions" class="" title="Options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5"/></svg><span>Options</span></button>
+      <button type="button" id="spFull" class="icon" title="Fullscreen" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button type="button" id="spNew" class="main" title="New game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4.500h-4.500"/></svg><span>New game</span></button>
+    </div>
+  </div>
+  <div class="sp-rail">
+    <div class="sp-table" id="spTable">
+      <div class="corner left" id="spGoalUs"></div>
+      <div class="corner right" id="spGoalThem"></div>
+      <div class="seat north" id="seat2"></div>
+      <div class="seat west" id="seat1"></div>
+      <div class="seat east" id="seat3"></div>
+      <div class="seat south" id="seat0"></div>
+      <div class="felt" id="spFelt"></div>
+      <div class="sp-ask" id="spAsk">
+        <p id="spPrompt" role="status" aria-live="polite">Shuffling the cards…</p>
+        <div class="sp-actions" id="spActions"></div>
+      </div>
+      <div class="sp-hand" id="spHand" role="group" aria-label="Your cards"></div>
+      <div id="spSheet"></div>
+    </div>
+  </div>
+  <p class="sp-keys">Keyboard: <kbd>←</kbd> <kbd>→</kbd> choose a card, <kbd>Enter</kbd> play it, <kbd>0</kbd>–<kbd>9</kbd> bid, <kbd>N</kbd> next hand, <kbd>H</kbd> hint, <kbd>M</kbd> sound</p>
+  <dialog class="sp-dialog" id="spDialog" aria-labelledby="spDialogTitle">
+    <h2 id="spDialogTitle">Options</h2>
+    <label class="row"><span>Opponents</span><select id="optLevel"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option></select></label>
+    <label class="row"><span>Speed</span><select id="optSpeed"><option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option></select></label>
+    <label class="row"><span>Table color</span><select id="optFelt"><option value="blue">Midnight blue</option><option value="green">Green</option><option value="red">Burgundy</option></select></label>
+    <label class="row"><span>Four-color cards<small>Clubs turn green and diamonds turn blue.</small></span><input type="checkbox" class="switch" id="optColors"></label>
+    <label class="row"><span>Sound</span><input type="checkbox" class="switch" id="optSound"></label>
+    <h3>House rules</h3>
+    <p class="small">Changes here start with your next new game.</p>
+    <label class="row"><span>Play to</span><select id="optTarget"><option value="200">200 points</option><option value="300">300 points</option><option value="500">500 points</option></select></label>
+    <label class="row"><span>Deck</span><select id="optDeck"><option value="classic">Classic, no Jokers</option><option value="joker">Big and Little Joker</option><option value="deuce">Jokers and high 2 of spades</option></select></label>
+    <label class="row"><span>Bags<small>Ten bags cost your team 100 points.</small></span><input type="checkbox" class="switch" id="optBags"></label>
+    <label class="row"><span>Blind Nil<small>Offered when your team is 100 points or more behind.</small></span><input type="checkbox" class="switch" id="optBlind"></label>
+    <label class="row"><span>Board minimum of 4<small>A team must bid at least 4 together, unless someone bids Nil.</small></span><input type="checkbox" class="switch" id="optMin"></label>
+    <label class="row"><span>10-for-200<small>A team bid of exactly 10 is worth 200 points, up or down.</small></span><input type="checkbox" class="switch" id="optTen"></label>
+    <label class="row"><span>Mercy rule<small>The game ends when a team falls to -200.</small></span><input type="checkbox" class="switch" id="optMercy"></label>
+    <div class="dialog-foot"><button type="button" class="primary" data-close>Done</button></div>
+  </dialog>
+  <dialog class="sp-dialog" id="spInfo" aria-labelledby="spInfoTitle">
+    <h2 id="spInfoTitle"></h2>
+    <div id="spInfoBody"></div>
+    <div class="dialog-foot"><button type="button" id="spReset">Clear statistics</button><button type="button" class="primary" data-close>Done</button></div>
+  </dialog>
+  <noscript><p>Please turn on JavaScript in your browser to play Spades.</p></noscript>
+</div>

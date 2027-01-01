@@ -1,0 +1,8 @@
+/* One picture holds the whole deck: 13 cards across, 5 rows down */
+.card { --cw: 90px; display: inline-block; position: relative; flex: none; width: var(--cw); height: calc(var(--cw) * 1.4); padding: 0; border: 0; border-radius: calc(var(--cw) * .071); background: #fffefb var(--deck, url(../game/deck.webp)) 0 0 / 1300% 500% no-repeat; box-shadow: 0 1px 1px rgba(0,0,0,.35), 0 5px 10px -3px rgba(0,0,0,.45); }
+.r2 { background-position-x: 0.0000%; } .r3 { background-position-x: 8.3333%; } .r4 { background-position-x: 16.6667%; } .r5 { background-position-x: 25.0000%; } .r6 { background-position-x: 33.3333%; } .r7 { background-position-x: 41.6667%; } .r8 { background-position-x: 50.0000%; } .r9 { background-position-x: 58.3333%; } .rT { background-position-x: 66.6667%; } .rJ { background-position-x: 75.0000%; } .rQ { background-position-x: 83.3333%; } .rK { background-position-x: 91.6667%; } .rA { background-position-x: 100.0000%; }
+.sS { background-position-y: 0; } .sH { background-position-y: 25%; } .sC { background-position-y: 50%; } .sD { background-position-y: 75%; }
+.card.back { background-position: 0 100%; } .card.rB { background-position: 8.3333% 100%; } .card.rL { background-position: 16.6667% 100%; }
+.card-row { display: flex; flex-wrap: wrap; gap: 12px 9px; justify-content: center; padding: 20px 14px; border-radius: 14px; background: radial-gradient(ellipse at 50% 20%, #2b5688, #0d1f36 90%); }
+.card-row .item { text-align: center; color: #fff; font-weight: 600; font-size: .92rem; } .card-row .item .card { display: block; margin: 0 auto 7px; }
+.card-row .card { --cw: clamp(40px, 6.4vw, 62px); } .card-row.big .card { --cw: clamp(56px, 9.600vw, 92px); }

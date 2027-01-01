@@ -1,2 +1,100 @@
-<h1> gameofspades
-is coming soon</h1>
+---
+layout: default
+title: "Game of Spades"
+seo_title: "Game of Spades: Play Free Online, No Download"
+description: "Play a free game of Spades in your browser. No signup, no download. Call your books, dodge the bags, and learn trump order, house rules and slang."
+game: true
+cards: true
+---
+
+<main id="main">
+<section class="play"><div class="wide">
+  <div class="play-head"><h1>Game of Spades</h1><p>Call your books and try not to get set.</p></div>
+  {% include game.html %}
+</div></section>
+
+<div class="container prose home">
+<h2>Alright, let&rsquo;s run it</h2>
+<p>First things first: if you showed up looking for the perfume, you took a wrong turn. This is the real game of Spades, the American four-player card game that has been starting friendly trash talk at cookouts, in dorm rooms and around kitchen tables since the 1930s.</p>
+<p>The setup is easy to pick up and hard to stop playing. You and your partner Ray sit across from each other. You look at your 13 cards, call how many books (tricks) you can win, and spend the round either coming through clutch or hoping nobody cuts your ace.</p>
+
+<h2>What is the trump order in Spades?</h2>
+<p><strong>Spades are always trump.</strong> Any spade beats every club, heart and diamond, even if it is the 2 of spades against an ace.</p>
+<h3>Standard deck, no Jokers</h3>
+{% include cards.html list="AS KS QS JS TS 9S 8S 7S 6S 5S 4S 3S 2S" labels="" alt="Spades from highest to lowest: ace, king, queen, jack, 10, 9, 8, 7, 6, 5, 4, 3, 2" %}
+<p>Hearts, diamonds and clubs follow the same order, with the ace on top and the 2 at the bottom. They just have no extra power.</p>
+<h3>Cookout rules, with Jokers</h3>
+<figure class="pic"><img src="/assets/img/guide/spades-jokers.webp" alt="Big Joker, Little Joker, 2 of spades and ace of spades on a card table" width="800" height="488" loading="lazy"><figcaption>Big Joker, Little Joker, the high 2 of spades, then the ace.</figcaption></figure>
+<p>Many tables add the two Jokers. They count as the highest spades. Two low cards, often the 2 of clubs and the 2 of hearts, come out so everybody still gets 13 cards:</p>
+<ol>
+<li><strong>Big Joker</strong>, the boss of the whole deck</li>
+<li><strong>Little Joker</strong></li>
+<li><strong>2 of spades</strong>, if your table plays it high</li>
+<li><strong>Ace of spades</strong>, then the rest in order</li>
+</ol>
+<p>You can switch on both versions in our game under <strong>Options</strong>. For more examples, see the <a href="/blog/spades-trump-order/">full trump order guide</a>.</p>
+
+<h2>How to play Spades without overthinking it</h2>
+<figure class="pic"><img src="/assets/img/guide/cutting-in-spades.webp" alt="Ace, king and 7 of hearts on the table, cut by the 4 of spades" width="800" height="488" loading="lazy"><figcaption>Three hearts and one little spade. The 4 of spades takes the book.</figcaption></figure>
+<ol>
+<li><strong>The deal.</strong> Four players, two teams, partners across from each other. Everybody gets 13 cards.</li>
+<li><strong>The bid.</strong> Going around the table, each player says how many books they will win, from Nil (zero) to 13. There is no passing. Your bid plus your partner&rsquo;s bid is your team&rsquo;s goal.</li>
+<li><strong>Playing a book.</strong> The player left of the dealer leads any card except a spade. Everybody has to follow that suit if they can. Out of that suit? Throw a card away, or cut with a spade.</li>
+<li><strong>Breaking spades.</strong> Nobody can lead a spade until a spade has been used to cut, unless spades are all you have left.</li>
+<li><strong>Taking the book.</strong> The highest spade wins. If there is no spade, the highest card of the suit that was led wins. The winner leads next.</li>
+</ol>
+<p>After 13 books you count the points and the deal moves on. The first team to 500 takes the win. For a quicker game, set it to 200 or 300 in Options. Our <a href="/spades-rules/">Spades rules page</a> covers every detail.</p>
+
+<h2>Spades scoring</h2>
+<p>Make your team&rsquo;s bid and you stack points. Come up one book short and you are set, and it hurts.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">What happened</th><th scope="col">Points</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Made your bid</th><td>+10 for each book you bid</td><td>Bid 6, take 6: +60</td></tr><tr><th scope="row">Extra books (bags)</th><td>+1 each</td><td>Bid 5, take 7: +52 and 2 bags</td></tr><tr><th scope="row">10 bags</th><td>-100</td><td>The sandbag tax. Extra bags carry over.</td></tr><tr><th scope="row">Got set</th><td>-10 for each book you bid</td><td>Bid 6, take 5: -60</td></tr><tr><th scope="row">Nil</th><td>+100 or -100</td><td>Bid zero and win zero books. Your partner still plays their own bid.</td></tr><tr><th scope="row">Blind Nil (house rule)</th><td>+200 or -200</td><td>Calling zero before you look. Usually only when you are 100 or more behind.</td></tr><tr><th scope="row">10-for-200 (house rule)</th><td>+200 or -200</td><td>Your team bids exactly 10.</td></tr></tbody></table></div>
+<p>Playing at a real table? Use our free <a href="/spades-score-sheet/">Spades score keeper</a> or print the score sheet.</p>
+
+<h2>House rules you will run into</h2>
+<p>Ask five people how they play Spades and you will hear seven rulebooks. These are the ones people argue about before the first card hits the table. The first four are switches in our game.</p>
+<ul>
+<li><strong>Board minimum of 4:</strong> a team can&rsquo;t bid less than 4 together unless somebody calls Nil.</li>
+<li><strong>Bags on or off:</strong> with bags, lowballing every hand costs you 100 points sooner or later. Casual games often skip them.</li>
+<li><strong>Mercy rule:</strong> if a team drops to -200, the game ends early.</li>
+<li><strong>Jokers and the high 2 of spades:</strong> see the trump order above.</li>
+<li><strong>Passing on a Blind Nil:</strong> some groups let the Blind Nil player swap two cards with their partner.</li>
+<li><strong>Boston:</strong> at many tables, a team that takes all 13 books wins the whole game on the spot.</li>
+<li><strong>Renege penalty:</strong> if you don&rsquo;t follow suit when you could, many tables take 3 books from your team. Our game doesn&rsquo;t let you play a wrong card, so nobody can sneak one past you.</li>
+</ul>
+
+<h2>Spades slang cheat sheet</h2>
+<p>Don&rsquo;t want to look brand new at the table? Keep these in your pocket:</p>
+<dl class="slang"><div><dt>Book</dt><dd>One trick: the four cards played in one turn.</dd></div><div><dt>Cut</dt><dd>Playing a spade when you are out of the suit that was led, so you steal the book.</dd></div><div><dt>Set</dt><dd>Missing your team&rsquo;s bid. &ldquo;We just set y&rsquo;all by two.&rdquo;</dd></div><div><dt>Bag or sandbag</dt><dd>A book over your bid. Sandbagging means bidding low on purpose.</dd></div><div><dt>Boston</dt><dd>Winning all 13 books in one hand.</dd></div><div><dt>Renege</dt><dd>Not following suit when you could have. At a live table it costs you.</dd></div><div><dt>Sluffing</dt><dd>Throwing away a card you don&rsquo;t need when you can&rsquo;t follow suit.</dd></div><div><dt>Talking across the board</dt><dd>Giving your partner hints about your hand. That is cheating.</dd></div><div><dt>Wheels</dt><dd>A team bid of 10 for 200 points, also called 10-for-200.</dd></div></dl>
+<p>There is more in our <a href="/spades-slang/">Spades slang guide</a>.</p>
+
+<h2>How to stop selling your partner</h2>
+<figure class="pic"><img src="/assets/img/guide/spades-nil-hand.webp" alt="A hand of 13 low cards held in a fan, good for a Nil bid" width="800" height="488" loading="lazy"><figcaption>Low cards in every suit: this hand can try a Nil.</figcaption></figure>
+<ul>
+<li><strong>Don&rsquo;t trust side kings too much.</strong> In 33,000 test hands between our computer players, a king without its ace won a book 70% of the time from a three-card suit, but only 46% from a five-card suit.</li>
+<li><strong>Count the spades.</strong> There are 13 in a standard deck and 15 with Jokers. Know when your queen is running the show.</li>
+<li><strong>Protect your partner&rsquo;s Nil.</strong> Win the book early so your partner can get rid of a 10 or a jack safely.</li>
+<li><strong>Don&rsquo;t cut your partner&rsquo;s winning card.</strong> That book already belongs to your team.</li>
+<li><strong>Watch your bags.</strong> Sitting at 8 or 9? Bid a little tighter and get rid of extra winners early.</li>
+</ul>
+<p>Next step: <a href="/blog/how-to-bid-in-spades/">learn how to bid</a>, with numbers from those test hands.</p>
+
+<h2 id="faq">Questions about playing Spades</h2>
+<h3>How do you play Spades with 5 players?</h3>
+<p>Everybody plays alone. Take out the 2 of clubs and the 2 of diamonds, so 50 cards are left and each player gets 10. With Jokers, take out all four 2s. Bidding, following suit and cutting stay the same. See <a href="/blog/spades-with-5-players/">Spades for 5, 3, 6 or 2 players</a>.</p>
+<h3>Can you lead a spade on the first book?</h3>
+<p>No. Start with a club, diamond or heart. Spades stay locked until somebody cuts, or until you have nothing but spades.</p>
+<h3>Can I play a free game of Spades without downloading anything?</h3>
+<p>Yes, at the top of this page. It is an HTML5 game, which means it runs inside your normal browser on a computer, tablet or phone. There is no app and no account.</p>
+<h3>Do I play against real people?</h3>
+<p>No. Ray, Denise and Marcus are computer players, so you never wait for anyone. Choose Easy, Normal or Hard opponents in Options.</p>
+<h3>Does the game save my score?</h3>
+<p>Yes. Your game and statistics are saved in your own browser. Close the page and pick up where you left off.</p>
+<h3>Is this the same as the Game of Spades perfume?</h3>
+<p>No, totally different lane. A fragrance line uses the same name, so search results mix the two. If you came to drop cards, scroll up and hit deal.</p>
+</div>
+
+<section class="block tint"><div class="wide">
+  <div class="row-head"><h2>Get better at Spades</h2><a href="/blog/">All articles</a></div>
+  <div class="post-list">{% for post in site.posts limit: 3 %}{% include post-card.html %}{% endfor %}</div>
+</div></section>
+</main>

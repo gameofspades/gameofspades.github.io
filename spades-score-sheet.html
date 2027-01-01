@@ -1,0 +1,51 @@
+---
+layout: default
+title: "Spades Score Sheet"
+seo_title: "Spades Score Sheet: Free Calculator and Printable PDF"
+description: "Keep score in Spades for free. Enter the bid and the books, and the calculator adds points, bags, Nil and penalties. Or print the PDF score sheet."
+permalink: /spades-score-sheet/
+keeper: true
+---
+
+<main id="main" class="container"><div class="sheet prose">
+<h1>Spades Score Sheet</h1>
+<p class="lead">Playing at a real table? Enter each hand here and the calculator does the math. Your score stays in this browser, even if you close the page.</p>
+<form class="keeper" id="keeper" novalidate>
+<div class="totals"><div><span data-name="0">Team 1</span><strong id="kTot0">0</strong><span id="kBag0">0 bags</span></div><div><span data-name="1">Team 2</span><strong id="kTot1">0</strong><span id="kBag1">0 bags</span></div></div>
+<div class="two"><fieldset><legend data-name="0">Team 1</legend>
+<label for="kName0">Team name</label><input id="kName0" maxlength="18">
+<div class="nums"><div><label for="kBid0">Team bid (without a Nil)</label><input id="kBid0" type="number" min="0" max="13" inputmode="numeric"></div><div><label for="kWon0">Books won</label><input id="kWon0" type="number" min="0" max="13" inputmode="numeric"></div></div>
+<label for="kNil0">Nil</label><select id="kNil0"><option value="none">No Nil</option><option value="made">Nil made (+100)</option><option value="bust">Nil busted (-100)</option><option value="bmade">Blind Nil made (+200)</option><option value="bbust">Blind Nil busted (-200)</option></select>
+<div id="kNilBox0" hidden><label for="kNB0">Books the Nil player took</label><input id="kNB0" type="number" min="1" max="13" value="1" inputmode="numeric"></div></fieldset><fieldset><legend data-name="1">Team 2</legend>
+<label for="kName1">Team name</label><input id="kName1" maxlength="18">
+<div class="nums"><div><label for="kBid1">Team bid (without a Nil)</label><input id="kBid1" type="number" min="0" max="13" inputmode="numeric"></div><div><label for="kWon1">Books won</label><input id="kWon1" type="number" min="0" max="13" inputmode="numeric"></div></div>
+<label for="kNil1">Nil</label><select id="kNil1"><option value="none">No Nil</option><option value="made">Nil made (+100)</option><option value="bust">Nil busted (-100)</option><option value="bmade">Blind Nil made (+200)</option><option value="bbust">Blind Nil busted (-200)</option></select>
+<div id="kNilBox1" hidden><label for="kNB1">Books the Nil player took</label><input id="kNB1" type="number" min="1" max="13" value="1" inputmode="numeric"></div></fieldset></div>
+<label style="display:flex;gap:.5rem;align-items:center;margin-top:1rem"><input type="checkbox" id="kBags" checked style="width:20px;min-height:20px"> 10 bags cost 100 points</label>
+<p class="err" id="kErr" role="alert"></p>
+<p class="acts-row"><button class="btn btn-primary" type="submit">Add hand</button> <button class="btn" type="button" id="kUndo">Undo last hand</button> <button class="btn" type="button" id="kClear">New game</button></p>
+</form>
+<div class="table-wrap"><table><thead><tr><th scope="col">Hand</th><th scope="col" colspan="3" data-name="0">Team 1</th><th scope="col" colspan="3" data-name="1">Team 2</th></tr></thead><tbody id="kRows"></tbody></table></div>
+<p>Each row shows bid and books won, the points for the hand, and the running total.</p>
+
+<h2>Print a Spades score sheet</h2>
+<p>Prefer paper? This sheet has room for 16 hands, with columns for bids, books, bags and score, and a short scoring guide at the bottom. It is one page in US Letter size.</p>
+<figure class="pic"><a href="/assets/downloads/spades-score-sheet.pdf"><img src="/assets/img/guide/spades-score-sheet-pdf.webp" alt="Printable Spades score sheet with columns for two teams" width="640" height="828" loading="lazy" style="border:1px solid #dfe2e9"></a></figure>
+<p class="acts-row"><a class="btn btn-primary" href="/assets/downloads/spades-score-sheet.pdf">Open the PDF</a> <a class="btn" href="/assets/downloads/spades-score-sheet.pdf" download>Download</a></p>
+
+<h2>How to score a hand of Spades</h2>
+<ol>
+<li><strong>Add the two bids of each team.</strong> A bid of 4 and a bid of 3 make a team bid of 7.</li>
+<li><strong>Count the books.</strong> Both teams together always have 13.</li>
+<li><strong>Bid made?</strong> Write 10 points for each book you bid, and 1 point for each extra book.</li>
+<li><strong>Bid missed?</strong> Take away 10 points for each book you bid.</li>
+<li><strong>Nil?</strong> Add or take away 100 points. For a Blind Nil it is 200.</li>
+<li><strong>Check the bags.</strong> When a team has 10, take away 100 points.</li>
+</ol>
+<h3>Three examples</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Team bid</th><th scope="col">Books won</th><th scope="col">Points</th><th scope="col">Bags</th></tr></thead><tbody><tr><th scope="row">6</th><td>6</td><td>+60</td><td>0</td></tr><tr><th scope="row">5</th><td>8</td><td>+53</td><td>3</td></tr><tr><th scope="row">7</th><td>6</td><td>-70</td><td>0</td></tr></tbody></table></div>
+
+<h2>A quick way to count bags</h2>
+<p>If your score is above zero, the last digit shows your bags. A score of 157 means 7 bags. This works because every other kind of points ends in zero.</p>
+<p>New to the game? Read the <a href="/spades-rules/">Spades rules</a>, or <a href="/">play a free game</a> where the score is kept for you.</p>
+</div></main>

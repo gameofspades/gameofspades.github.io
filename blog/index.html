@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Spades Articles"
+seo_title: "Spades Tips and Strategy Articles"
+description: "Short, useful articles for Spades players: bidding with real numbers, trump order with Jokers, Nil bids, 5-player games and common mistakes."
+---
+
+<main id="main" class="wide">
+  <header class="page-head"><h1>Spades Articles</h1><p class="lead">Short guides that help you win more books.</p></header>
+  <div class="post-list">{% for post in site.posts %}{% include post-card.html %}{% endfor %}</div>
+  {% if site.posts.size == 0 %}<p>No articles yet.</p>{% endif %}
+</main>

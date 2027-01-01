@@ -1,0 +1,2 @@
+{%- assign cards = include.list | split: " " -%}{%- assign labels = include.labels | split: "|" -%}
+<div class="card-row{% if include.big %} big{% endif %}" role="img" aria-label="{{ include.alt }}">{% for c in cards %}{% assign r = c | slice: 0, 1 %}{% assign s = c | slice: 1, 1 %}<span class="item"><span class="card r{{ r }} s{{ s }}"></span>{{ labels[forloop.index0] }}</span>{% endfor %}</div>

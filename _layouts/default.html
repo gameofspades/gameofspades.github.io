@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- if page.seo_title -%}{%- assign meta_title = page.seo_title -%}
+  {%- elsif page.title -%}{%- assign meta_title = page.title | append: " | " | append: site.title -%}
+  {%- else -%}{%- assign meta_title = site.title -%}{%- endif -%}
+  {%- if page.description -%}{%- assign meta_desc = page.description -%}
+  {%- elsif page.excerpt -%}{%- assign meta_desc = page.excerpt | strip_html | strip_newlines | truncate: 155 -%}
+  {%- else -%}{%- assign meta_desc = site.description -%}{%- endif -%}
+  {%- if page.image and page.image != "" -%}{%- assign meta_img = page.image | absolute_url -%}
+  {%- else -%}{%- assign meta_img = "/assets/img/share.jpg" | absolute_url -%}{%- endif -%}
+  {%- assign meta_url = page.url | replace: "index.html", "" | absolute_url %}
+  <title>{{ meta_title | escape }}</title>
+  <meta name="description" content="{{ meta_desc | escape }}">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ meta_url }}">{% endif %}
+  <meta name="theme-color" content="#12151d">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ meta_url }}">
+  <meta property="og:title" content="{{ meta_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:image" content="{{ meta_img }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Blog" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/bricolage.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/instrument.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.game or page.cards %}<link rel="stylesheet" href="{{ '/assets/css/cards.css' | relative_url }}">{% endif %}
+  {% if page.game %}<link rel="stylesheet" href="{{ '/assets/css/game.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/game/deck.webp' | relative_url }}" as="image" type="image/webp">{% endif %}
+  {% if page.url == "/" or page.url == "/index.html" %}
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }}
+  },{
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "WebApplication"],
+    "name": {{ site.title | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "genre": ["Card Game", "Trick-Taking Game"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }]
+  </script>
+  {% elsif page.layout == "post" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ meta_desc | jsonify }},
+    "image": {{ meta_img | jsonify }},
+    "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+    "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+    "mainEntityOfPage": {{ meta_url | jsonify }},
+    "author": { "@type": {% if page.author %}"Person"{% else %}"Organization"{% endif %}, "name": {{ page.author | default: site.title | jsonify }} },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }} }
+  }
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wide header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><svg width="28" height="36" viewBox="0 0 28 36" aria-hidden="true"><rect x=".5" y=".5" width="27" height="35" rx="4.500" fill="#fffefb"/><path transform="translate(4.500 8) scale(.6)" d="M16 1.500C12 8.500 3 13 3 20a6.500 6.500 0 0 0 11 4.700C13.700 27.200 12.600 29 10.500 30.500h11c-2.100-1.500-3.200-3.300-3.500-5.800A6.500 6.500 0 0 0 29 20C29 13 20 8.500 16 1.500z" fill="#12151d"/></svg>{{ site.title }}</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="{{ '/' | relative_url }}"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Play</a></li>
+          <li><a href="{{ '/spades-rules/' | relative_url }}"{% if page.url == "/spades-rules/" %} aria-current="page"{% endif %}>Rules</a></li>
+          <li><a href="{{ '/spades-score-sheet/' | relative_url }}"{% if page.url == "/spades-score-sheet/" %} aria-current="page"{% endif %}>Score sheet</a></li>
+          <li><a href="{{ '/spades-slang/' | relative_url }}"{% if page.url == "/spades-slang/" %} aria-current="page"{% endif %}>Slang</a></li>
+          <li><a href="{{ '/blog/' | relative_url }}"{% if page.url contains "/blog/" %} aria-current="page"{% endif %}>Articles</a></li>
+          {% for p in site.new_pages %}{% if p.show_in_menu %}<li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.menu_name | default: p.title }}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </nav>
+      <a class="btn btn-primary" href="{{ '/' | relative_url }}">Play free</a>
+    </div>
+  </header>
+
+  {{ content }}
+
+  <footer class="site-footer">
+    <div class="wide">
+      <div class="foot">
+        <div><a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a><p>A free Spades table in your browser, with real house rules and straight answers.</p></div>
+        <div><h2>Play</h2><ul><li><a href="{{ '/' | relative_url }}">Play Spades</a></li><li><a href="{{ '/spades-score-sheet/' | relative_url }}">Score keeper</a></li></ul></div>
+        <div><h2>Learn</h2><ul><li><a href="{{ '/spades-rules/' | relative_url }}">Spades rules</a></li><li><a href="{{ '/spades-slang/' | relative_url }}">Spades slang</a></li><li><a href="{{ '/blog/' | relative_url }}">Articles</a></li>{% for p in site.new_pages %}<li><a href="{{ p.url | relative_url }}">{{ p.menu_name | default: p.title }}</a></li>{% endfor %}</ul></div>
+        <div><h2>This site</h2><ul><li><a href="{{ '/about/' | relative_url }}">About us</a></li><li><a href="{{ '/contact/' | relative_url }}">Contact us</a></li><li><a href="{{ '/accessibility/' | relative_url }}">Accessibility</a></li><li><a href="{{ '/privacy-policy/' | relative_url }}">Privacy policy</a></li><li><a href="{{ '/cookie-policy/' | relative_url }}">Cookie policy</a></li><li><a href="{{ '/terms/' | relative_url }}">Terms of use</a></li><li><a href="{{ '/disclaimer/' | relative_url }}">Disclaimer</a></li></ul></div>
+      </div>
+      <small>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. For entertainment only. No real money.</small>
+    </div>
+  </footer>
+  {% if page.layout == "post" %}<script src="{{ '/assets/js/share.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.keeper %}<script src="{{ '/assets/js/score-keeper.js' | relative_url }}" defer></script>{% endif %}
+  {% if page.game %}<script src="{{ '/assets/js/spades-engine.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/spades-ui.js' | relative_url }}" defer></script>{% endif %}
+</body>
+</html>
